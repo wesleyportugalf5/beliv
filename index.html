@@ -1,0 +1,763 @@
+<!--
+  ============================================================================
+  BELIV | STUDIO DE BELEZA BH — landing page
+  ============================================================================
+  ESTRUTURA DE PASTAS:
+    beliv/
+      index.html   <- este arquivo
+      imagens/     <- todas as fotos usadas no site (e algumas reservas)
+
+  COMO TROCAR UMA IMAGEM:
+    1. Coloque o novo arquivo dentro da pasta "imagens".
+    2. Procure no HTML abaixo por src="imagens/NOME-ANTIGO.jpg"
+       (ou, no caso da foto de fundo do topo, procure em <style> por
+       url('imagens/NOME-ANTIGO.jpg') dentro do bloco ".hero").
+    3. Troque só o nome do arquivo. Não precisa mexer em mais nada.
+
+  COMO TROCAR TELEFONE / WHATSAPP:
+    Procure por "wa.me/553188982220" (Carlos Prates) ou
+    "wa.me/553134710163" (Castelo) — aparecem em vários botões da página.
+    Use sempre o formato: código do país + DDD + número, sem espaços/traços.
+
+  COMO TROCAR ENDEREÇO, HORÁRIO OU MAPA:
+    Veja a seção "COMO CHEGAR" mais abaixo no HTML — cada unidade tem seu
+    próprio bloco com endereço, tabela de horários e um <iframe> de mapa.
+
+  SEÇÕES DO SITE (na ordem em que aparecem):
+    Cabeçalho fixo > Hero > Benefícios > Serviços/Galeria > Unidades >
+    Como Chegar > Avaliações > Redes Sociais > Chamada final > Rodapé >
+    Botão flutuante de WhatsApp
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BELIV | Studio de Beleza BH — Carlos Prates &amp; Castelo</title>
+<meta name="description" content="BELIV Studio de Beleza BH: cabelo, unhas, sobrancelhas, cílios e estética facial em duas unidades — Carlos Prates e Castelo. Agende agora pelo WhatsApp.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Paleta de cores do site — mude aqui para atualizar a cor em todo o site de uma vez */
+  :root{
+    --verde-escuro:#1c4433; /* verde principal da marca (cabeçalho, títulos, fundo escuro) */
+    --verde:#2f6b52;        /* verde secundário (textos de destaque, hover) */
+    --verde-suave:#e9f2ec;  /* verde bem claro (fundos suaves de cards) */
+    --creme:#faf6ee;        /* fundo geral da página */
+    --dourado2:#b6935a;     /* dourado de destaque (badges, detalhes) */
+    --texto:#28281f;        /* cor do texto principal */
+    --texto-suave:#5c6058;  /* cor do texto secundário/descrições */
+    --branco:#ffffff;
+    --sombra: 0 10px 30px rgba(28,68,51,.12); /* sombra padrão dos cards */
+    --radius: 18px; /* raio de borda padrão dos cards */
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins',sans-serif;
+    color:var(--texto);
+    background:var(--creme);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Playfair Display',serif; line-height:1.15;}
+  img{max-width:100%; display:block;}
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  .container{width:100%; max-width:1180px; margin:0 auto; padding:0 24px;}
+  section{padding:90px 0;}
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--verde); font-weight:600; margin-bottom:14px;
+  }
+  .kicker::before{content:''; width:26px; height:2px; background:var(--dourado2); display:inline-block;}
+  .sec-title{font-size:clamp(28px,4vw,42px); color:var(--verde-escuro); margin-bottom:16px;}
+  .sec-sub{font-size:17px; color:var(--texto-suave); max-width:640px; line-height:1.7;}
+  .center{text-align:center; margin-left:auto; margin-right:auto;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:16px 30px; border-radius:50px; font-weight:600; font-size:15.5px;
+    cursor:pointer; border:2px solid transparent; transition:.25s ease; white-space:nowrap;
+  }
+  .btn svg{flex-shrink:0;}
+  .btn-primary{background:#25D366; color:#fff; box-shadow:0 8px 22px rgba(37,211,102,.35);}
+  .btn-primary:hover{background:#1ebe5a; transform:translateY(-2px);}
+  .btn-outline{background:transparent; border-color:var(--branco); color:var(--branco);}
+  .btn-outline:hover{background:var(--branco); color:var(--verde-escuro);}
+  .btn-ghost{background:var(--verde-suave); color:var(--verde-escuro);}
+  .btn-ghost:hover{background:#dcebe1;}
+  .btn-dark{background:var(--verde-escuro); color:#fff;}
+  .btn-dark:hover{background:var(--verde);}
+  .btn-sm{padding:11px 20px; font-size:14px; border-radius:40px;}
+  .btn-block{width:100%;}
+
+  /* HEADER */
+  header{
+    position:fixed; top:0; left:0; width:100%; z-index:1000;
+    padding:18px 0; transition:.3s ease; background:transparent;
+  }
+  header.scrolled{background:rgba(250,246,238,.95); backdrop-filter:blur(8px); box-shadow:0 4px 20px rgba(0,0,0,.06); padding:12px 0;}
+  header .container{display:flex; align-items:center; justify-content:space-between;}
+  .logo{display:flex; flex-direction:column; line-height:1;}
+  .logo .b1{font-family:'Playfair Display',serif; font-weight:800; font-size:26px; letter-spacing:2px; color:var(--branco); transition:.3s;}
+  .logo .b2{font-size:9.5px; letter-spacing:3px; color:var(--dourado2); font-weight:600; margin-top:3px;}
+  header.scrolled .b1{color:var(--verde-escuro);}
+  nav.desktop-nav{display:flex; align-items:center; gap:34px;}
+  nav.desktop-nav a{font-size:14.5px; font-weight:500; color:var(--branco); transition:.2s; position:relative;}
+  header.scrolled nav.desktop-nav a{color:var(--texto);}
+  nav.desktop-nav a:hover{color:var(--dourado2);}
+  .header-cta{display:flex; align-items:center; gap:12px;}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; z-index:1100;}
+  .menu-toggle span{width:26px; height:2.5px; background:var(--branco); border-radius:2px; transition:.3s;}
+  header.scrolled .menu-toggle span{background:var(--verde-escuro);}
+  .mobile-nav{
+    position:fixed; top:0; right:-100%; width:78%; max-width:340px; height:100vh;
+    background:var(--verde-escuro); z-index:1050; padding:100px 34px; transition:.35s ease;
+    display:flex; flex-direction:column; gap:26px;
+  }
+  .mobile-nav.open{right:0;}
+  .mobile-nav a{color:#fff; font-size:18px; font-weight:500;}
+  .overlay{position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:1040; opacity:0; pointer-events:none; transition:.3s;}
+  .overlay.open{opacity:1; pointer-events:auto;}
+
+  /* HERO */
+  .hero{
+    position:relative; min-height:100vh; display:flex; align-items:center;
+    /* Foto de fundo do topo do site: troque "imagens/cabelo-castanho.jpg" pelo nome do novo arquivo */
+    background:linear-gradient(180deg, rgba(20,45,35,.55), rgba(15,35,28,.82)), url('imagens/cabelo-castanho.jpg') center 20%/cover no-repeat;
+    padding-top:120px;
+  }
+  .hero-content{max-width:720px; color:#fff;}
+  .hero .kicker{color:var(--dourado2);}
+  .hero .kicker::before{background:var(--dourado2);}
+  .hero h1{font-size:clamp(34px,5.2vw,58px); color:#fff; margin-bottom:20px;}
+  .hero h1 .accent{color:var(--dourado2);}
+  .hero p.lead{font-size:18px; line-height:1.75; color:rgba(255,255,255,.88); max-width:560px; margin-bottom:36px;}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:16px; margin-bottom:44px;}
+  .trust-row{display:flex; flex-wrap:wrap; gap:26px;}
+  .trust-item{display:flex; align-items:center; gap:9px; font-size:14px; color:rgba(255,255,255,.9); font-weight:500;}
+  .trust-item svg{color:var(--dourado2);}
+  .scroll-cue{position:absolute; bottom:28px; left:50%; transform:translateX(-50%); color:#fff; opacity:.75; font-size:12px; letter-spacing:2px; text-align:center;}
+  .scroll-cue .line{width:1px; height:34px; background:rgba(255,255,255,.6); margin:8px auto 0; animation:scrolldown 1.8s infinite;}
+  @keyframes scrolldown{0%{transform:scaleY(0); transform-origin:top;} 50%{transform:scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{transform:scaleY(0); transform-origin:bottom;}}
+
+  /* BENEFITS */
+  .benefits{background:var(--branco);}
+  .benefits-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:52px;}
+  .benefit-card{
+    background:var(--creme); border-radius:var(--radius); padding:34px 26px;
+    text-align:center; transition:.3s; border:1px solid rgba(28,68,51,.06);
+  }
+  .benefit-card:hover{transform:translateY(-6px); box-shadow:var(--sombra);}
+  .benefit-icon{
+    width:58px; height:58px; border-radius:50%; background:var(--verde-suave); color:var(--verde);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+  }
+  .benefit-card h3{font-size:18px; color:var(--verde-escuro); margin-bottom:10px; font-family:'Poppins',sans-serif; font-weight:600;}
+  .benefit-card p{font-size:14.5px; color:var(--texto-suave); line-height:1.65;}
+
+  /* SERVICES / GALLERY */
+  .services{background:var(--creme);}
+  .filter-tabs{display:flex; flex-wrap:wrap; gap:10px; margin:36px 0 40px;}
+  .filter-tab{
+    padding:10px 20px; border-radius:40px; border:1.5px solid rgba(28,68,51,.2);
+    background:transparent; color:var(--verde-escuro); font-size:13.5px; font-weight:600;
+    cursor:pointer; transition:.2s; font-family:'Poppins',sans-serif;
+  }
+  .filter-tab.active, .filter-tab:hover{background:var(--verde); border-color:var(--verde); color:#fff;}
+  .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .gallery-item{
+    position:relative; border-radius:14px; overflow:hidden; aspect-ratio:3/4;
+    box-shadow:0 6px 18px rgba(28,68,51,.1); cursor:default;
+  }
+  .gallery-item img{width:100%; height:100%; object-fit:cover; transition:.5s ease;}
+  .gallery-item:hover img{transform:scale(1.08);}
+  .gallery-item .tag{
+    position:absolute; left:12px; bottom:12px; background:rgba(20,45,35,.75); color:#fff;
+    font-size:12px; padding:6px 13px; border-radius:30px; backdrop-filter:blur(3px); font-weight:500;
+  }
+  .gallery-item.hide{display:none;}
+
+  /* UNITS */
+  .units{background:var(--branco);}
+  .units-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-top:50px;}
+  .unit-card{
+    border-radius:24px; overflow:hidden; box-shadow:var(--sombra); background:var(--creme);
+    display:flex; flex-direction:column; border:1px solid rgba(28,68,51,.06);
+  }
+  .unit-img{position:relative; height:230px;}
+  .unit-img img{width:100%; height:100%; object-fit:cover;}
+  .unit-badge{
+    position:absolute; top:16px; left:16px; background:var(--dourado2); color:#fff;
+    font-size:11.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    padding:7px 14px; border-radius:30px;
+  }
+  .unit-body{padding:30px 28px 32px;}
+  .unit-body h3{font-size:23px; color:var(--verde-escuro); margin-bottom:6px;}
+  .unit-meta{display:flex; align-items:flex-start; gap:9px; color:var(--texto-suave); font-size:14px; margin-bottom:8px; line-height:1.55;}
+  .unit-meta svg{flex-shrink:0; margin-top:2px; color:var(--verde);}
+  .unit-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+
+  /* HOW TO GET / MAP */
+  .location{background:var(--verde-suave);}
+  .location-block{
+    display:grid; grid-template-columns:1fr 1fr; gap:0; border-radius:22px; overflow:hidden;
+    box-shadow:var(--sombra); background:#fff; margin-top:44px;
+  }
+  .location-block:not(:last-child){margin-bottom:34px;}
+  .location-info{padding:38px 36px;}
+  .location-info h3{font-size:24px; color:var(--verde-escuro); margin-bottom:4px;}
+  .location-info .badge-mini{display:inline-block; background:var(--dourado2); color:#fff; font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; padding:5px 12px; border-radius:20px; margin-bottom:14px;}
+  .addr-row{display:flex; gap:10px; align-items:flex-start; color:var(--texto); font-size:15px; line-height:1.6; margin-bottom:22px;}
+  .addr-row svg{flex-shrink:0; color:var(--verde); margin-top:3px;}
+  .hours-table{width:100%; border-collapse:collapse; margin-bottom:24px;}
+  .hours-table tr{border-bottom:1px solid rgba(28,68,51,.08);}
+  .hours-table tr:last-child{border-bottom:none;}
+  .hours-table td{padding:8px 0; font-size:14px; color:var(--texto-suave);}
+  .hours-table td:first-child{font-weight:600; color:var(--texto); width:45%;}
+  .hours-table td.closed{color:#b5484a; font-weight:600;}
+  .hours-table tr.today{background:rgba(47,107,82,.06);}
+  .hours-table tr.today td:first-child{color:var(--verde-escuro);}
+  .location-map iframe{width:100%; height:100%; min-height:340px; border:0; display:block;}
+
+  /* REVIEWS */
+  .reviews{background:var(--branco);}
+  .reviews-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:48px;}
+  .review-card{
+    background:linear-gradient(135deg, var(--verde-escuro), var(--verde));
+    border-radius:22px; padding:38px 34px; color:#fff; text-align:center;
+  }
+  .stars{display:flex; justify-content:center; gap:4px; margin-bottom:16px; color:var(--dourado2);}
+  .review-card h3{font-size:21px; margin-bottom:10px; font-family:'Poppins',sans-serif; font-weight:600;}
+  .review-card p{font-size:14.5px; color:rgba(255,255,255,.85); margin-bottom:24px; line-height:1.6;}
+
+  /* SOCIAL */
+  .social{background:var(--creme);}
+  .social-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px;}
+  .social-card{
+    background:#fff; border-radius:20px; padding:32px 26px; text-align:center;
+    box-shadow:0 6px 18px rgba(28,68,51,.07); transition:.25s;
+  }
+  .social-card:hover{transform:translateY(-5px); box-shadow:var(--sombra);}
+  .social-icon{width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; color:#fff;}
+  .ig-icon{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);}
+  .fb-icon{background:#1877F2;}
+  .social-card h3{font-size:17px; color:var(--verde-escuro); margin-bottom:4px; font-family:'Poppins',sans-serif; font-weight:600;}
+  .social-card p{font-size:13.5px; color:var(--texto-suave); margin-bottom:18px;}
+
+  /* FINAL CTA */
+  .final-cta{
+    background:linear-gradient(135deg, var(--verde-escuro), #14332676), var(--verde-escuro);
+    color:#fff; text-align:center; padding:80px 0;
+  }
+  .final-cta h2{color:#fff; font-size:clamp(26px,4vw,38px); margin-bottom:16px;}
+  .final-cta p{color:rgba(255,255,255,.85); max-width:560px; margin:0 auto 36px; font-size:16px; line-height:1.7;}
+  .final-ctas{display:flex; flex-wrap:wrap; gap:16px; justify-content:center;}
+
+  /* FOOTER */
+  footer{background:#122a20; color:rgba(255,255,255,.75); padding:64px 0 26px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.1);}
+  .footer-logo{font-family:'Playfair Display',serif; font-weight:800; font-size:24px; color:#fff; letter-spacing:1.5px; margin-bottom:12px;}
+  .footer-col h4{color:#fff; font-size:14.5px; margin-bottom:18px; font-weight:600; letter-spacing:.5px;}
+  .footer-col p, .footer-col a{font-size:13.5px; line-height:1.9; color:rgba(255,255,255,.7); display:block;}
+  .footer-col a:hover{color:var(--dourado2);}
+  .footer-social{display:flex; gap:12px; margin-top:16px;}
+  .footer-social a{width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; transition:.2s;}
+  .footer-social a:hover{background:var(--dourado2);}
+  .footer-bottom{padding-top:24px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; font-size:12.5px; color:rgba(255,255,255,.5);}
+
+  /* FLOATING WHATSAPP */
+  .float-wa{position:fixed; right:22px; bottom:22px; z-index:1200;}
+  .float-wa-btn{
+    width:60px; height:60px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(37,211,102,.45); cursor:pointer; border:none; color:#fff;
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5);} 70%{box-shadow:0 0 0 16px rgba(37,211,102,0);} 100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+  .float-menu{
+    position:absolute; bottom:74px; right:0; background:#fff; border-radius:16px; box-shadow:0 12px 30px rgba(0,0,0,.18);
+    width:250px; padding:14px; opacity:0; pointer-events:none; transform:translateY(10px); transition:.25s;
+  }
+  .float-menu.open{opacity:1; pointer-events:auto; transform:translateY(0);}
+  .float-menu p{font-size:12.5px; color:var(--texto-suave); font-weight:600; margin-bottom:10px; padding:0 6px;}
+  .float-menu a{
+    display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:10px; font-size:13.5px; font-weight:500;
+    color:var(--texto); transition:.2s;
+  }
+  .float-menu a:hover{background:var(--verde-suave);}
+  .float-menu a svg{color:#25D366; flex-shrink:0;}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+
+  @media(max-width:980px){
+    .benefits-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(3,1fr);}
+    .units-grid{grid-template-columns:1fr;}
+    .location-block{grid-template-columns:1fr;}
+    .location-map iframe{min-height:280px;}
+    .reviews-grid{grid-template-columns:1fr;}
+    .social-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:760px){
+    nav.desktop-nav{display:none;}
+    .header-cta .btn-desktop-only{display:none;}
+    .menu-toggle{display:flex;}
+    section{padding:64px 0;}
+    .hero{padding-top:100px;}
+    .hero-ctas{flex-direction:column; align-items:stretch;}
+    .hero-ctas .btn{width:100%;}
+    .trust-row{gap:16px;}
+    .benefits-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .unit-actions{flex-direction:column;}
+    .unit-actions .btn{width:100%;}
+    .footer-grid{grid-template-columns:1fr; gap:30px;}
+    .final-ctas{flex-direction:column; width:100%;}
+    .final-ctas .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="siteHeader">
+  <div class="container">
+    <a href="#top" class="logo">
+      <span class="b1">BELIV</span>
+      <span class="b2">STUDIO DE BELEZA BH</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#servicos">Serviços</a>
+      <a href="#unidades">Unidades</a>
+      <a href="#como-chegar">Como Chegar</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="header-cta">
+      <a href="#unidades" class="btn btn-primary btn-sm btn-desktop-only">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>
+        Agendar
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#servicos">Serviços</a>
+  <a href="#unidades">Unidades</a>
+  <a href="#como-chegar">Como Chegar</a>
+  <a href="#avaliacoes">Avaliações</a>
+  <a href="#contato">Contato</a>
+  <a href="https://wa.me/553188982220" target="_blank" class="btn btn-primary btn-block" style="margin-top:10px;">Agendar agora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-content reveal show">
+      <span class="kicker">Belo Horizonte · Carlos Prates &amp; Castelo</span>
+      <h1>Tudo que você precisa em um só lugar! <span class="accent">💚</span></h1>
+      <p class="lead">A experiência de autocuidado que você merece, para se sentir linda de dentro para fora. Cabelo, unhas, sobrancelhas, cílios e estética facial — cuidados por quem entende de beleza.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/553188982220" target="_blank" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.83 14.11c-.24.68-1.4 1.32-1.94 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.28.58-.35.78-.35.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.18-.28.37-.23.62-.14.25.1 1.6.75 1.87.89.28.14.46.21.53.32.07.12.07.68-.17 1.36Z"/></svg>
+          Agendar – Carlos Prates
+        </a>
+        <a href="https://wa.me/553134710163" target="_blank" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.83 14.11c-.24.68-1.4 1.32-1.94 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.28.58-.35.78-.35.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.18-.28.37-.23.62-.14.25.1 1.6.75 1.87.89.28.14.46.21.53.32.07.12.07.68-.17 1.36Z"/></svg>
+          Agendar – Castelo
+        </a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg> Avaliado no Google</div>
+        <div class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg> 2 unidades em BH</div>
+        <div class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2Z"/></svg> Agende em minutos</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">ROLE<div class="line"></div></div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+  <div class="container">
+    <div class="center" style="max-width:600px;">
+      <span class="kicker" style="justify-content:center;">Por que a BELIV</span>
+      <h2 class="sec-title">Autocuidado com quem entende do assunto</h2>
+      <p class="sec-sub center">Duas unidades pensadas para o seu bem-estar, com profissionais especializados e um ambiente feito para você relaxar.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5c0 3 2 4.5 2 7v1h6v-1c0-2.5 2-4 2-7a5 5 0 0 0-5-5Zm-2 17h4v1a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-1Z"/></svg></div>
+        <h3>Profissionais especializados</h3>
+        <p>Equipe treinada em cabelo, unhas, sobrancelhas, cílios e estética facial.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M4 10h16v2H4zM4 6h16v2H4zM4 14h10v2H4zM4 18h7v2H4z"/></svg></div>
+        <h3>Tudo em um só lugar</h3>
+        <p>Vários serviços de beleza sob o mesmo teto, sem complicação.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></div>
+        <h3>2 unidades em BH</h3>
+        <p>Carlos Prates e Castelo, para você escolher a mais perto de você.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg></div>
+        <h3>Agendamento fácil</h3>
+        <p>Marque seu horário direto pelo WhatsApp, sem burocracia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES / GALLERY -->
+<section class="services" id="servicos">
+  <div class="container">
+    <span class="kicker">Nossos serviços</span>
+    <h2 class="sec-title">Um pouco do nosso trabalho</h2>
+    <p class="sec-sub">Da transformação no cabelo ao cuidado com as unhas, sobrancelhas e pele — cada detalhe pensado para você.</p>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">Todos</button>
+      <button class="filter-tab" data-filter="cabelo">Cabelo</button>
+      <button class="filter-tab" data-filter="unhas">Unhas</button>
+      <button class="filter-tab" data-filter="sobrancelhas">Sobrancelhas &amp; Cílios</button>
+      <button class="filter-tab" data-filter="estetica">Estética Facial</button>
+    </div>
+
+    <!-- Galeria de serviços: cada item tem data-cat (cabelo / unhas / sobrancelhas / estetica),
+         usado pelos botões de filtro acima. Para adicionar uma foto nova, copie um bloco
+         <div class="gallery-item">, troque a imagem, o alt e a categoria/tag. -->
+    <div class="gallery-grid">
+      <div class="gallery-item" data-cat="cabelo"><img src="imagens/cabelo-cacheado.jpg" alt="Cabelo cacheado com luzes"><span class="tag">Cabelo</span></div>
+      <div class="gallery-item" data-cat="unhas"><img src="imagens/unha-francesinha.jpg" alt="Manicure francesinha"><span class="tag">Unhas</span></div>
+      <div class="gallery-item" data-cat="cabelo"><img src="imagens/cabelo-ruivo.jpg" alt="Cabelo ruivo ondulado"><span class="tag">Cabelo</span></div>
+      <div class="gallery-item" data-cat="sobrancelhas"><img src="imagens/sobrancelha.jpg" alt="Design de sobrancelha"><span class="tag">Sobrancelhas</span></div>
+      <div class="gallery-item" data-cat="unhas"><img src="imagens/unha-roxa.jpg" alt="Esmaltação roxa"><span class="tag">Unhas</span></div>
+      <div class="gallery-item" data-cat="estetica"><img src="imagens/vapor-facial.jpg" alt="Vaporização facial"><span class="tag">Estética Facial</span></div>
+      <div class="gallery-item" data-cat="cabelo"><img src="imagens/cabelo-loiro-2.jpg" alt="Cabelo loiro com ondas"><span class="tag">Cabelo</span></div>
+      <div class="gallery-item" data-cat="sobrancelhas"><img src="imagens/cilios.jpg" alt="Cílios e sobrancelha"><span class="tag">Cílios</span></div>
+      <div class="gallery-item" data-cat="unhas"><img src="imagens/unha-vermelha-grama.jpg" alt="Esmaltação vermelha"><span class="tag">Unhas</span></div>
+      <div class="gallery-item" data-cat="estetica"><img src="imagens/labios.jpg" alt="Cuidado com os lábios"><span class="tag">Estética Facial</span></div>
+      <div class="gallery-item" data-cat="cabelo"><img src="imagens/cabelo-castanho.jpg" alt="Cabelo castanho com cachos"><span class="tag">Cabelo</span></div>
+      <div class="gallery-item" data-cat="cabelo"><img src="imagens/lavagem-cabelo.jpg" alt="Lavagem de cabelo"><span class="tag">Cabelo</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNITS -->
+<section class="units" id="unidades">
+  <div class="container">
+    <span class="kicker">Nossas unidades</span>
+    <h2 class="sec-title">Escolha a unidade mais perto de você</h2>
+    <p class="sec-sub">Duas unidades BELIV em Belo Horizonte, prontas para te receber.</p>
+
+    <!-- Cards das unidades: cada .unit-card tem foto da fachada, endereço/horário resumido
+         e os 3 botões (WhatsApp, Como chegar, Instagram) daquela unidade. -->
+    <div class="units-grid">
+      <div class="unit-card reveal">
+        <div class="unit-img">
+          <img src="imagens/fachada-carlos-prates.jpg" alt="Fachada BELIV Carlos Prates BH">
+          <span class="unit-badge">Unidade Principal</span>
+        </div>
+        <div class="unit-body">
+          <h3>BELIV Carlos Prates BH</h3>
+          <div class="unit-meta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            <span>Av. Nossa Senhora de Fátima, 2053 – Carlos Prates, Belo Horizonte – MG</span>
+          </div>
+          <div class="unit-meta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm.5 5H11v6l5.25 3.15.75-1.23-4.5-2.67V7Z"/></svg>
+            <span>Ter a Sáb 09h–19h · Seg 09h–17h30 · Dom fechado</span>
+          </div>
+          <div class="unit-actions">
+            <a href="https://wa.me/553188982220" target="_blank" class="btn btn-primary btn-sm">Agendar no WhatsApp</a>
+            <a href="https://maps.app.goo.gl/ocU12TPSGgxbyLN27" target="_blank" class="btn btn-ghost btn-sm">Como chegar</a>
+            <a href="https://www.instagram.com/belivstudiobeleza/" target="_blank" class="btn btn-ghost btn-sm">Instagram</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="unit-card reveal">
+        <div class="unit-img">
+          <img src="imagens/fachada-castelo-render2.jpg" alt="Fachada BELIV Castelo BH">
+          <span class="unit-badge">2ª Unidade</span>
+        </div>
+        <div class="unit-body">
+          <h3>BELIV Castelo BH</h3>
+          <div class="unit-meta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            <span>Av. dos Engenheiros, 650 – Castelo, Belo Horizonte – MG</span>
+          </div>
+          <div class="unit-meta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm.5 5H11v6l5.25 3.15.75-1.23-4.5-2.67V7Z"/></svg>
+            <span>Ter a Sáb 09h–19h · Seg fechado · Dom fechado</span>
+          </div>
+          <div class="unit-actions">
+            <a href="https://wa.me/553134710163" target="_blank" class="btn btn-primary btn-sm">Agendar no WhatsApp</a>
+            <a href="https://maps.app.goo.gl/V2ntEd8UA83DVhn89" target="_blank" class="btn btn-ghost btn-sm">Como chegar</a>
+            <a href="https://www.instagram.com/belivcastelo/" target="_blank" class="btn btn-ghost btn-sm">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO GET -->
+<section class="location" id="como-chegar">
+  <div class="container">
+    <span class="kicker">Como chegar</span>
+    <h2 class="sec-title">Endereço, horários e mapa de cada unidade</h2>
+    <p class="sec-sub">Confira os detalhes de acesso e o horário de funcionamento antes de vir nos visitar.</p>
+
+    <!-- Bloco "Como Chegar" de cada unidade: endereço, tabela de horários e mapa (iframe do Google Maps).
+         Para trocar o mapa, gere um novo link em maps.google.com > Compartilhar > Incorporar um mapa,
+         ou simplesmente troque o endereço depois de "q=" na URL do iframe abaixo. -->
+    <div class="location-block reveal">
+      <div class="location-info">
+        <span class="badge-mini">Carlos Prates</span>
+        <h3>BELIV Carlos Prates BH</h3>
+        <div class="addr-row" style="margin-top:14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          <span>Av. Nossa Senhora de Fátima, 2053 – Carlos Prates, Belo Horizonte – MG, 30710-662</span>
+        </div>
+        <table class="hours-table">
+          <tr><td>Segunda-feira</td><td>09:00 – 17:30</td></tr>
+          <tr><td>Terça-feira</td><td>09:00 – 19:00</td></tr>
+          <tr><td>Quarta-feira</td><td>09:00 – 19:00</td></tr>
+          <tr><td>Quinta-feira</td><td>09:00 – 19:00</td></tr>
+          <tr><td>Sexta-feira</td><td>09:00 – 19:00</td></tr>
+          <tr><td>Sábado</td><td>09:00 – 19:00</td></tr>
+          <tr><td>Domingo</td><td class="closed">Fechado</td></tr>
+        </table>
+        <a href="https://maps.app.goo.gl/ocU12TPSGgxbyLN27" target="_blank" class="btn btn-dark btn-sm">Ver rota no Google Maps</a>
+      </div>
+      <div class="location-map">
+        <iframe src="https://www.google.com/maps?q=Av.+Nossa+Senhora+de+Fatima,+2053+-+Carlos+Prates,+Belo+Horizonte+-+MG,+30710-662&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa BELIV Carlos Prates"></iframe>
+      </div>
+    </div>
+
+    <div class="location-block reveal">
+      <div class="location-map" style="order:2;">
+        <iframe src="https://www.google.com/maps?q=Av.+dos+Engenheiros,+650+-+Castelo,+Belo+Horizonte+-+MG,+30840-372&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa BELIV Castelo"></iframe>
+      </div>
+      <div class="location-info" style="order:1;">
+        <span class="badge-mini">Castelo</span>
+        <h3>BELIV Castelo BH</h3>
+        <div class="addr-row" style="margin-top:14px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          <span>Av. dos Engenheiros, 650 – Castelo, Belo Horizonte – MG, 30840-372</span>
+        </div>
+        <table class="hours-table">
+          <tr><td>Segunda-feira</td><td class="closed">Fechado</td></tr>
+          <tr><td>Terça-feira</td><td>09:00 – 19:00</td></tr>
+          <tr><td>Quarta-feira</td><td>09:00 – 19:00</td></tr>
+          <tr><td>Quinta-feira</td><td>09:00 – 19:00</td></tr>
+          <tr><td>Sexta-feira</td><td>09:00 – 19:00</td></tr>
+          <tr><td>Sábado</td><td>09:00 – 19:00</td></tr>
+          <tr><td>Domingo</td><td class="closed">Fechado</td></tr>
+        </table>
+        <a href="https://maps.app.goo.gl/V2ntEd8UA83DVhn89" target="_blank" class="btn btn-dark btn-sm">Ver rota no Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="avaliacoes">
+  <div class="container">
+    <span class="kicker">Avaliações</span>
+    <h2 class="sec-title">Sua opinião é muito importante para nós 💚</h2>
+    <p class="sec-sub">Já foi atendida por nós? Conte pra gente como foi a sua experiência.</p>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg>
+        </div>
+        <h3>Deixe seu feedback — BELIV Carlos Prates</h3>
+        <p>Ajude outras pessoas a conhecer nosso trabalho avaliando o atendimento no Google.</p>
+        <a href="https://g.page/r/CcaXyQ-nWdFqEAE/review" target="_blank" class="btn btn-outline btn-sm">Avaliar no Google</a>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L21 9.27l-4.5 4.4L17.8 21 12 17.77 6.2 21l1.3-7.33L3 9.27l6.1-1.01L12 2z"/></svg>
+        </div>
+        <h3>Deixe seu feedback — BELIV Castelo</h3>
+        <p>Ajude outras pessoas a conhecer nosso trabalho avaliando o atendimento no Google.</p>
+        <a href="https://g.page/r/CYWoVJQFaHBXEAE/review" target="_blank" class="btn btn-outline btn-sm">Avaliar no Google</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section class="social" id="redes">
+  <div class="container">
+    <span class="kicker">Redes sociais</span>
+    <h2 class="sec-title">Siga a BELIV e acompanhe nossos trabalhos</h2>
+    <p class="sec-sub">Inspirações, bastidores e promoções — tudo por lá.</p>
+    <div class="social-grid">
+      <a href="https://www.instagram.com/belivstudiobeleza/" target="_blank" class="social-card reveal">
+        <div class="social-icon ig-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.25.64.42 1.37.47 2.43.05 1.06.06 1.4.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.4.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.45.53c.64-.25 1.37-.42 2.43-.47C8.94.01 9.28 0 12 0Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-8.4a1.17 1.17 0 1 1 0-2.34 1.17 1.17 0 0 1 0 2.34Z"/></svg></div>
+        <h3>@belivstudiobeleza</h3>
+        <p>Unidade Carlos Prates</p>
+        <span class="btn btn-ghost btn-sm">Seguir no Instagram</span>
+      </a>
+      <a href="https://www.instagram.com/belivcastelo/" target="_blank" class="social-card reveal">
+        <div class="social-icon ig-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.25.64.42 1.37.47 2.43.05 1.06.06 1.4.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.4.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.45.53c.64-.25 1.37-.42 2.43-.47C8.94.01 9.28 0 12 0Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-8.4a1.17 1.17 0 1 1 0-2.34 1.17 1.17 0 0 1 0 2.34Z"/></svg></div>
+        <h3>@belivcastelo</h3>
+        <p>Unidade Castelo</p>
+        <span class="btn btn-ghost btn-sm">Seguir no Instagram</span>
+      </a>
+      <a href="https://www.facebook.com/BelivStudioBeleza" target="_blank" class="social-card reveal">
+        <div class="social-icon fb-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg></div>
+        <h3>Beliv Studio Beleza</h3>
+        <p>Página oficial no Facebook</p>
+        <span class="btn btn-ghost btn-sm">Curtir página</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contato">
+  <div class="container">
+    <h2>Pronta para se sentir ainda mais linda?</h2>
+    <p>Escolha a unidade mais perto de você e agende seu horário agora mesmo pelo WhatsApp.</p>
+    <div class="final-ctas">
+      <a href="https://wa.me/553188982220" target="_blank" class="btn btn-primary">Agendar – Carlos Prates</a>
+      <a href="https://wa.me/553134710163" target="_blank" class="btn btn-outline">Agendar – Castelo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">BELIV</div>
+        <p style="max-width:260px;">Tudo que você precisa em um só lugar! Autocuidado e beleza em duas unidades em Belo Horizonte.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/belivstudiobeleza/" target="_blank" aria-label="Instagram Carlos Prates"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.25.64.42 1.37.47 2.43.05 1.06.06 1.4.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.4.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.45.53c.64-.25 1.37-.42 2.43-.47C8.94.01 9.28 0 12 0Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-8.4a1.17 1.17 0 1 1 0-2.34 1.17 1.17 0 0 1 0 2.34Z"/></svg></a>
+          <a href="https://www.instagram.com/belivcastelo/" target="_blank" aria-label="Instagram Castelo"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.25.64.42 1.37.47 2.43.05 1.06.06 1.4.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.4.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.45.53c.64-.25 1.37-.42 2.43-.47C8.94.01 9.28 0 12 0Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-8.4a1.17 1.17 0 1 1 0-2.34 1.17 1.17 0 0 1 0 2.34Z"/></svg></a>
+          <a href="https://www.facebook.com/BelivStudioBeleza" target="_blank" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Carlos Prates</h4>
+        <p>Av. Nossa Senhora de Fátima, 2053<br>Carlos Prates, Belo Horizonte – MG</p>
+        <a href="https://wa.me/553188982220" target="_blank">(31) 8898-2220</a>
+        <a href="https://maps.app.goo.gl/ocU12TPSGgxbyLN27" target="_blank">Ver no mapa</a>
+      </div>
+      <div class="footer-col">
+        <h4>Castelo</h4>
+        <p>Av. dos Engenheiros, 650<br>Castelo, Belo Horizonte – MG</p>
+        <a href="https://wa.me/553134710163" target="_blank">(31) 3471-0163</a>
+        <a href="https://maps.app.goo.gl/V2ntEd8UA83DVhn89" target="_blank">Ver no mapa</a>
+      </div>
+      <div class="footer-col">
+        <h4>Links rápidos</h4>
+        <a href="#servicos">Serviços</a>
+        <a href="#unidades">Unidades</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#redes">Redes sociais</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 BELIV Studio de Beleza BH. Todos os direitos reservados.</span>
+      <span>Tudo que você precisa em um só lugar 💚</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="float-wa">
+  <div class="float-menu" id="floatMenu">
+    <p>Escolha a unidade para agendar:</p>
+    <a href="https://wa.me/553188982220" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>
+      BELIV Carlos Prates
+    </a>
+    <a href="https://wa.me/553134710163" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>
+      BELIV Castelo
+    </a>
+  </div>
+  <button class="float-wa-btn" id="floatWaBtn" aria-label="Agendar no WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.83 14.11c-.24.68-1.4 1.32-1.94 1.4-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.28.58-.35.78-.35.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.82 2 .89 2.14.07.14.11.31.02.5-.09.19-.14.31-.28.48-.14.16-.29.36-.42.48-.14.13-.28.28-.12.55.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.18-.28.37-.23.62-.14.25.1 1.6.75 1.87.89.28.14.46.21.53.32.07.12.07.68-.17 1.36Z"/></svg>
+  </button>
+</div>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  const overlay = document.getElementById('overlay');
+  function closeMenu(){ mobileNav.classList.remove('open'); overlay.classList.remove('open'); }
+  menuToggle.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+    overlay.classList.toggle('open');
+  });
+  overlay.addEventListener('click', closeMenu);
+  document.querySelectorAll('.mobile-nav a').forEach(a => a.addEventListener('click', closeMenu));
+
+  // Gallery filter
+  const tabs = document.querySelectorAll('.filter-tab');
+  const items = document.querySelectorAll('.gallery-item');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const f = tab.dataset.filter;
+      items.forEach(it => {
+        it.classList.toggle('hide', f !== 'all' && it.dataset.cat !== f);
+      });
+    });
+  });
+
+  // Floating WhatsApp menu
+  const floatWaBtn = document.getElementById('floatWaBtn');
+  const floatMenu = document.getElementById('floatMenu');
+  floatWaBtn.addEventListener('click', () => floatMenu.classList.toggle('open'));
+  document.addEventListener('click', (e) => {
+    if(!e.target.closest('.float-wa')) floatMenu.classList.remove('open');
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('show'); io.unobserve(entry.target); }
+    });
+  }, {threshold:.15});
+  reveals.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
